@@ -1,0 +1,319 @@
+:root {
+    --primary: #9333EA; /* Roxo vibrante */
+    --primary-light: #E9D5FF; /* Fundo roxo claro */
+    --primary-dark: #7E22CE; /* Roxo mais escuro (hover/active) */
+    --text-dark: #3B0764; /* Texto roxo escuro */
+    --text-muted: #6B7280; /* Texto cinza/secundário */
+    --bg-main: #F5EFFA; /* Fundo da página, lilás off-white */
+    --bg-card: #FFFFFF; /* Fundo do card */
+    --border-color: #E5E7EB; /* Bordas suaves */
+    --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-dark);
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 360px; /* Largura mobile-first */
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    background-color: var(--primary-light);
+    border-radius: 24px;
+    padding: 4px;
+    gap: 4px;
+}
+
+.tab {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 10px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tab.active {
+    background-color: var(--bg-card);
+    color: var(--primary);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* Header */
+.header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.title-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.title-container svg {
+    color: var(--primary);
+    width: 22px;
+    height: 22px;
+}
+
+h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.btn-outline {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: 1.5px solid var(--primary);
+    color: var(--primary);
+    padding: 8px 16px;
+    border-radius: 24px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn-outline:active {
+    background: var(--primary-light);
+}
+
+.btn-outline svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* Cards */
+.card {
+    background: var(--bg-card);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+}
+
+.card-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.card-header h2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+}
+
+.card-header h2 svg {
+    width: 20px;
+    height: 20px;
+    color: var(--primary);
+}
+
+.card-header p {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* Accordion */
+.accordion-item {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.accordion-item:last-child {
+    border-bottom: none;
+}
+
+.accordion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.accordion-header svg {
+    width: 18px;
+    height: 18px;
+    color: var(--primary);
+    transition: transform 0.2s ease;
+}
+
+.accordion-item.active .accordion-header svg {
+    transform: rotate(180deg);
+}
+
+.accordion-content {
+    display: none;
+    padding-bottom: 16px;
+}
+
+.accordion-item.active .accordion-content {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.generated-numbers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 4px;
+}
+
+/* Círculos da Grade e do Jogo */
+.number-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: default;
+    transition: all 0.2s ease;
+}
+
+.number-circle.selected {
+    background-color: var(--primary);
+    color: white;
+    box-shadow: 0 3px 6px rgba(147, 51, 234, 0.4);
+}
+
+/* Estado não selecionado na grade (roxo claro) */
+.number-circle.unselected {
+    background-color: var(--primary-light);
+    color: var(--primary-dark);
+}
+
+/* Grid configurations */
+.grid {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 20px;
+    justify-items: center;
+}
+
+.grid-lotofacil {
+    grid-template-columns: repeat(5, 1fr);
+}
+.grid-lotofacil .number-circle {
+    width: 44px;
+    height: 44px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.grid-megasena {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+}
+.grid-megasena .number-circle {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.grid-lotomania {
+    grid-template-columns: repeat(10, 1fr);
+    gap: 4px;
+}
+.grid-lotomania .number-circle {
+    width: 26px;
+    height: 26px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+/* Accordion numbers styling for different games */
+.generated-numbers.lotomania-numbers .number-circle {
+    width: 24px;
+    height: 24px;
+    font-size: 10px;
+}
+
+.generated-numbers.megasena-numbers .number-circle {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+}
+
+.selection-count {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* Primary Button */
+.btn-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 28px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(147, 51, 234, 0.3);
+    transition: background 0.2s ease;
+}
+
+.btn-primary:active {
+    background-color: var(--primary-dark);
+}
+
+.btn-primary svg {
+    width: 20px;
+    height: 20px;
+}
